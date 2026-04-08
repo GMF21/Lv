@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>G&M ❤️</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #ffe6e6, #ffcccc);
+    font-family: 'Georgia', serif;
+  }
+
+  /* Envelope/carta fechada */
+  .envelope {
+    width: 400px;
+    height: 250px;
+    background: #fff;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+    border: 2px solid #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+    z-index: 10;
+  }
+
+  .envelope .seal {
+    width: 50px;
+    height: 50px;
+    background: red;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* Papel grande dentro do envelope */
+  .paper {
+    width: 360px;
+    height: 270px;
+    background: #fffaf0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 8px;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    transition: transform 1s ease, opacity 1s ease;
+  }
+
+  /* Papel aparece ao abrir */
+  .paper.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .heart {
+    font-size: 36px;
+    color: red;
+    margin-top: 20px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Envelope fechado -->
+<div class="envelope" onclick="abrirCarta()">
+  <div class="seal">❤️</div>
+  Clica 💌
+</div>
+
+<!-- Papel que aparece -->
+<div class="paper" id="paper">
+  Amor da minha vida <br><br>
+  Eu amo-te muito mais do que tudo nesse mundo.<br>
+  <div class="heart">❤️Maggie</div>
+</div>
+
+<script>
+function abrirCarta() {
+  const envelope = document.querySelector('.envelope');
+  const paper = document.getElementById('paper');
+
+  // Desaparece o envelope
+  envelope.style.opacity = '0';
+  setTimeout(() => {
+    envelope.style.display = 'none';
+  }, 800);
+
+  // Mostra o papel
+  paper.classList.add('show');
+}
+</script>
+
+</body>
+</html>
